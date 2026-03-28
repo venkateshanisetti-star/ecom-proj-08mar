@@ -1,0 +1,53 @@
+
+version: 2
+
+models:
+  - name: raw_customers
+    description: "The customers table"
+    columns:
+      - name: customer_id
+        description: "The primary key for the customers table"
+        data_tests:
+          - unique
+          - not_null
+      - name: first_name
+        description: "The name of the customer"
+        data_tests:
+          - not_null
+      - name: last_name
+        description: "The primary key for the customers table"
+        data_tests:
+          - unique
+          - not_null
+      - name: email
+        description: "The name of the customer"
+        data_tests:
+          - not_null
+      - name: country
+        description: "The name of the customer"
+        data_tests:
+          - not_null
+      - name: signup_date
+        description: "The timestamp when the customer was created"
+        data_tests:
+          - not_null
+sources:
+  - name: ecom
+    description: "The ecommerce source data"
+    database: 'ecommerce'
+    schema: 'raw'
+    tables:
+      - name: raw_customers
+        description: "The customers table"
+      - name: raw_orders
+        description: "The orders table"
+      - name: raw_products
+        description: "The products table"
+      - name: raw_order_items
+        description: "The order items table"
+      - name: raw_payments
+        description: "The payments table"
+      - name: raw_dates
+        description: "The dates table"
+      
+  
